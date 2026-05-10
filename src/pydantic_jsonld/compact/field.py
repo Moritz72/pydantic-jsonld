@@ -47,7 +47,7 @@ class _EmptyKwargs(TypedDict):
 def Field(
     default: ellipsis,  # noqa: F821
     *,
-    namespace: str | None = None,
+    term: str | None = None,
     alias: str | None = _Unset,
     alias_priority: int | None = _Unset,
     validation_alias: str | AliasPath | AliasChoices | None = _Unset,
@@ -88,7 +88,7 @@ def Field(
 def Field(
     default: Any,
     *,
-    namespace: str | None = None,
+    term: str | None = None,
     alias: str | None = _Unset,
     alias_priority: int | None = _Unset,
     validation_alias: str | AliasPath | AliasChoices | None = _Unset,
@@ -129,7 +129,7 @@ def Field(
 def Field(
     default: _T,
     *,
-    namespace: str | None = None,
+    term: str | None = None,
     alias: str | None = _Unset,
     alias_priority: int | None = _Unset,
     validation_alias: str | AliasPath | AliasChoices | None = _Unset,
@@ -169,7 +169,7 @@ def Field(
 @overload
 def Field(
     *,
-    namespace: str | None = None,
+    term: str | None = None,
     default_factory: Callable[[], Any] | Callable[[dict[str, Any]], Any],
     alias: str | None = _Unset,
     alias_priority: int | None = _Unset,
@@ -210,7 +210,7 @@ def Field(
 @overload
 def Field(
     *,
-    namespace: str | None = None,
+    term: str | None = None,
     default_factory: Callable[[], _T] | Callable[[dict[str, Any]], _T],
     alias: str | None = _Unset,
     alias_priority: int | None = _Unset,
@@ -251,7 +251,7 @@ def Field(
 @overload
 def Field(
     *,
-    namespace: str | None = None,
+    term: str | None = None,
     alias: str | None = _Unset,
     alias_priority: int | None = _Unset,
     validation_alias: str | AliasPath | AliasChoices | None = _Unset,
@@ -291,7 +291,7 @@ def Field(
 def Field(  # noqa: N802, PLR0913
     default: Any = PydanticUndefined,
     *,
-    namespace: str | None = None,
+    term: str | None = None,
     default_factory: Callable[[], Any]
     | Callable[[dict[str, Any]], Any]
     | None = _Unset,
@@ -331,12 +331,12 @@ def Field(  # noqa: N802, PLR0913
     fail_fast: bool | None = _Unset,
     **extra: Unpack[_EmptyKwargs],
 ) -> Any:
-    """Wrap Field from pydantic and set the given namespace."""
-    if namespace is not None:
+    """Wrap Field from pydantic and set the given term."""
+    if term is not None:
         if validation_alias in (None, _Unset):
-            validation_alias = namespace + ":{alias}"
+            validation_alias = term + ":{__alias}"
         if serialization_alias in (None, _Unset):
-            serialization_alias = namespace + ":{alias}"
+            serialization_alias = term + ":{__alias}"
 
     return PydanticField(  # type: ignore[misc,call-overload]
         default,
