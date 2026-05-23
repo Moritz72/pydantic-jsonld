@@ -31,7 +31,6 @@ dev = [
     "pymdown-extensions>=10.0",
     "pytest>=7.2",
     "pytest-cov>=7.0",
-    "requests>=2.31",
     "ruff>=0.14",
 ]
 
@@ -72,7 +71,7 @@ ignore = [
     "D104",    # package docstring
     "D203",    # blank line before class
     "D212",    # multi line summary first line
-    "TC001",  # move into a type-checking block
+    "TC001",   # move into a type-checking block
     "ANN401",  # dynamically typed expression
     "COM812",  # trailing comma
 ]
